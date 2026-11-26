@@ -3,121 +3,417 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Isichei Josephine Ifechukwude — Student Portfolio</title>
+  <title>Isichei Josephine Ifechukwude | DCOT 302 Student Portfolio</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #eef2f7;
       --text: #0f172a;
       --muted: #475569;
       --accent: #1d4ed8;
+      --accent-soft: #e0e7ff;
       --border: #e2e8f0;
+      --footer-bg: #0b132b;
+      --footer-text: #f8fafc;
+      --footer-muted: #cbd5e1;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding: 1.25rem;
     }
-    .container { max-width: 860px; margin: 0 auto; }
-    .profile {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.75rem;
-      margin-bottom: 1.5rem;
+
+    /* Sticky Top Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
     }
-    .profile h1 { font-size: 1.85rem; margin-bottom: 0.3rem; }
-    .role { color: var(--accent); font-weight: 600; margin-bottom: 0.85rem; }
-    .bio { color: var(--muted); margin-bottom: 1.15rem; }
-    .meta {
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      font-size: 0.88rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
     }
-    .pill {
-      background: #eff6ff;
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span {
       color: var(--accent);
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.92rem;
       font-weight: 500;
     }
-    h2 { font-size: 1.25rem; margin-bottom: 0.9rem; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.5rem;
+
+    nav a:hover {
+      color: var(--accent);
     }
-    .box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.2rem;
+
+    /* Main Container */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
     }
-    .box h3 { font-size: 1.02rem; margin-bottom: 0.4rem; }
-    .box p { color: var(--muted); font-size: 0.93rem; }
-    footer {
-      text-align: center;
+
+    section {
+      margin-bottom: 2.75rem;
+      scroll-margin-top: 4.5rem;
+    }
+
+    .section-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      line-height: 1.15;
+      margin-bottom: 0.65rem;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
       color: var(--muted);
+      font-size: 1rem;
+      max-width: 65ch;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.1rem;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
       font-size: 0.85rem;
-      margin-top: 1rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.35rem;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--accent);
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .info-list {
+      list-style: none;
+      margin-top: 0.85rem;
+    }
+
+    .info-list li {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--surface-alt);
+      font-size: 0.95rem;
+    }
+
+    .info-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* Footer / Contact */
+    footer {
+      background: var(--footer-bg);
+      color: var(--footer-text);
+      padding: 2.5rem 1.25rem;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .footer-inner .section-tag {
+      color: #93c5fd;
+    }
+
+    .footer-inner p {
+      color: var(--footer-muted);
+      max-width: 60ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .contact-links a {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+
+    .contact-links a:hover {
+      text-decoration: underline;
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 1.1rem;
+      font-size: 0.85rem;
+      color: var(--footer-muted);
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Student Profiling Section -->
-    <section class="profile">
-      <h1>Isichei Josephine Ifechukwude</h1>
-      <div class="role">DCOT 302 · Information and Communication Technology · 300 Level</div>
-      <p class="bio">
-        Welcome to my student portfolio. I am a 300 Level student in Information and
-        Communication Technology taking DCOT 302. This portfolio profiles my academic
-        background, core skills, and course projects.
-      </p>
-      <div class="meta">
-        <span class="pill">Full Name: Isichei Josephine Ifechukwude</span>
-        <span class="pill">Department: Information and Communication Technology</span>
-        <span class="pill">Level: 300 Level</span>
-        <span class="pill">Course: DCOT 302</span>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#top">JOSEPHINE<span>.</span></a>
+      <nav aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero / Overview -->
+    <section>
+      <div class="hero-card">
+        <div class="section-tag">DCOT 302 Student Portfolio</div>
+        <h1>Isichei Josephine <span>Ifechukwude</span></h1>
+        <p class="subtitle">
+          300 Level student in Information and Communication Technology presenting coursework,
+          digital skills, and academic progress for DCOT 302.
+        </p>
+        <div class="badges">
+          <span class="badge">Course: DCOT 302</span>
+          <span class="badge">Level: 300 Level</span>
+          <span class="badge">Department: Information and Communication Technology</span>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#projects">View Coursework</a>
+          <a class="btn btn-secondary" href="#contact">Contact &amp; Links</a>
+        </div>
       </div>
     </section>
 
-    <!-- Course Projects Section -->
-    <section>
+    <!-- About -->
+    <section id="about">
+      <div class="section-tag">About Me</div>
+      <h2>Academic Profile &amp; Focus</h2>
+      <p class="subtitle">
+        Welcome to my student portfolio. I am a 300 Level student studying Information and
+        Communication Technology, building practical digital and technical foundations through
+        DCOT 302.
+      </p>
+      <div class="card">
+        <h3>Profile Summary</h3>
+        <ul class="info-list">
+          <li><strong>Full Name:</strong> Isichei Josephine Ifechukwude</li>
+          <li><strong>Department:</strong> Information and Communication Technology</li>
+          <li><strong>Level:</strong> 300 Level</li>
+          <li><strong>Course:</strong> DCOT 302</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="section-tag">What I Do</div>
+      <h2>Skills &amp; Capabilities</h2>
+      <p class="subtitle">
+        Core digital, web, and academic skills developed across my ICT studies and DCOT 302 coursework.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Web Publishing &amp; HTML</h3>
+          <p>Structuring clean web pages and deploying live sites via GitHub Pages.</p>
+        </div>
+        <div class="card">
+          <h3>ICT &amp; Digital Tools</h3>
+          <p>Working with everyday productivity tools, file organization, and online platforms.</p>
+        </div>
+        <div class="card">
+          <h3>Research &amp; Documentation</h3>
+          <p>Summarizing course concepts, organizing project notes, and presenting clear findings.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <div class="section-tag">Academic Background</div>
+      <h2>Education</h2>
+      <p class="subtitle">
+        Current level of study and department focus.
+      </p>
+      <div class="card">
+        <h3>Information and Communication Technology</h3>
+        <p>300 Level Undergraduate Studies &middot; DCOT 302 Coursework</p>
+        <div class="badges">
+          <span class="badge">300 Level</span>
+          <span class="badge">DCOT 302</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects / Coursework -->
+    <section id="projects">
+      <div class="section-tag">Coursework</div>
       <h2>Course Projects &amp; Assignments</h2>
-      <div class="grid">
-        <article class="box">
+      <p class="subtitle">
+        Key assignments and practical activities completed for DCOT 302.
+      </p>
+      <div class="grid-2">
+        <div class="card">
           <h3>Project 1: Student Profile Web Page</h3>
           <p>Designed and published a student portfolio website hosted on GitHub Pages.</p>
-        </article>
-        <article class="box">
+        </div>
+        <div class="card">
           <h3>Project 2: DCOT 302 Coursework</h3>
           <p>Explored core concepts from DCOT 302 and documented key takeaways and practical applications.</p>
-        </article>
-        <article class="box">
+        </div>
+        <div class="card">
           <h3>Project 3: ICT Portfolio Summary</h3>
           <p>Presented academic progress, digital skills, and course highlights in a structured online profile.</p>
-        </article>
+        </div>
+        <div class="card">
+          <h3>Live Deployment &amp; Verification</h3>
+          <p>Configured repository hosting and verified live access at https://phina-27.github.io/.</p>
+        </div>
       </div>
     </section>
+  </main>
 
-    <!-- Contact Section -->
-    <section class="box">
+  <!-- Contact / Footer -->
+  <footer id="contact">
+    <div class="footer-inner">
+      <div class="section-tag">Let's Connect</div>
       <h2>Contact &amp; Links</h2>
       <p>
-        GitHub Profile: <a href="https://github.com/phina-27" target="_blank" rel="noopener">github.com/phina-27</a><br />
-        Portfolio URL: <a href="https://phina-27.github.io">https://phina-27.github.io</a>
+        DCOT 302 Student Portfolio for Isichei Josephine Ifechukwude (300 Level, Information
+        and Communication Technology).
       </p>
-    </section>
-
-    <footer>
-      Student Portfolio &middot; Hosted on GitHub Pages
-    </footer>
-  </div>
+      <div class="contact-links">
+        <div>GitHub Profile: <a href="https://github.com/phina-27">github.com/phina-27</a></div>
+        <div>Portfolio URL: <a href="https://phina-27.github.io/">https://phina-27.github.io/</a></div>
+      </div>
+      <div class="copyright">
+        Isichei Josephine Ifechukwude &middot; DCOT 302 &middot; Hosted on GitHub Pages
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
